@@ -1,0 +1,15 @@
+[Unit]
+Description=Cycle app encrypted partner sync
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/cyclesync/cyclesync.py
+Restart=always
+DynamicUser=yes
+StateDirectory=cyclesync
+Environment=CYCLESYNC_DB=/var/lib/cyclesync/rooms.db
+# DEEPSEEK_API_KEY и LUNA_APP_TOKEN, права 600, в репозиторий не кладём
+EnvironmentFile=/etc/cyclesync.env
+
+[Install]
+WantedBy=multi-user.target

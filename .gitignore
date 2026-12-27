@@ -1,0 +1,9 @@
+.DS_Store
+build/
+*.ipa
+*.xcodeproj/
+node_modules/
+__pycache__/
+*.env
+ha-token.txt
+data/
